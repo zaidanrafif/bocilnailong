@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bocil Sayang Abang Ga? 💛</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Arial Rounded MT Bold', cursive;
+            background: linear-gradient(135deg, #FFE66D 0%, #FFEB99 50%, #FFF4CC 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .heart-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float-up 8s infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1.5);
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 60px;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 10;
+            border: 5px solid #FFD93D;
+        }
+
+        h1 {
+            color: #FF6B9D;
+            font-size: 48px;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0px rgba(255, 215, 0, 0.3);
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-10px); }
+        }
+
+        .dino-container {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .dino {
+            display: inline-block;
+            animation: dino-wiggle 3s infinite ease-in-out;
+            filter: drop-shadow(5px 5px 15px rgba(0, 0, 0, 0.2));
+        }
+
+        @keyframes dino-wiggle {
+            0%, 100% { 
+                transform: translateY(0px) rotate(-3deg); 
+            }
+            25% { 
+                transform: translateY(-8px) rotate(3deg); 
+            }
+            50% { 
+                transform: translateY(0px) rotate(-3deg); 
+            }
+            75% { 
+                transform: translateY(-5px) rotate(2deg); 
+            }
+        }
+
+        .dino.happy {
+            animation: dino-jump 0.8s ease-in-out infinite;
+        }
+
+        @keyframes dino-jump {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            25% { transform: translateY(-20px) scale(1.1) rotate(-5deg); }
+            50% { transform: translateY(-30px) scale(1.15) rotate(0deg); }
+            75% { transform: translateY(-20px) scale(1.1) rotate(5deg); }
+        }
+
+        .dino.sad {
+            animation: dino-cry 0.6s ease-in-out 3;
+        }
+
+        @keyframes dino-cry {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            10% { transform: translateY(5px) rotate(-8deg); }
+            20% { transform: translateY(0) rotate(8deg); }
+            30% { transform: translateY(5px) rotate(-8deg); }
+            40% { transform: translateY(0) rotate(8deg); }
+            50% { transform: translateY(5px) rotate(0deg); }
+        }
+
+        /* SVG Nailong styles */
+        .nailong-body {
+            animation: body-breathe 2s infinite ease-in-out;
+        }
+
+        @keyframes body-breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .nailong-eye {
+            animation: eye-blink 4s infinite;
+        }
+
+        @keyframes eye-blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        .nailong-arm-left {
+            transform-origin: 35% 20%;
+            animation: wave-left 2s infinite ease-in-out;
+        }
+
+        .nailong-arm-right {
+            transform-origin: 65% 20%;
+            animation: wave-right 2s infinite ease-in-out;
+        }
+
+        @keyframes wave-left {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(15deg); }
+        }
+
+        @keyframes wave-right {
+            0%, 100% { transform: rotate(5deg); }
+            50% { transform: rotate(-15deg); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        button {
+            font-family: 'Comic Sans MS', cursive;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #6BCF7F 0%, #4CAF50 100%);
+            color: white;
+            transform-origin: center;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 30px rgba(76, 175, 80, 0.4);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #FF6B6B 0%, #EE5A6F 100%);
+            color: white;
+            transform-origin: center;
+        }
+
+        #noBtn:hover {
+            background: linear-gradient(135deg, #FF8787 0%, #FF6B6B 100%);
+        }
+
+        .sparkles {
+            position: absolute;
+            pointer-events: none;
+            font-size: 30px;
+        }
+
+        @keyframes sparkle {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(var(--tx), var(--ty)) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #FF6B9D;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .message {
+            margin-top: 30px;
+            font-size: 22px;
+            color: #FF6B9D;
+            font-weight: bold;
+            min-height: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design untuk Mobile */
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 30px 20px;
+                border-radius: 30px;
+                border-width: 3px;
+                max-width: 95%;
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 32px;
+                margin-bottom: 20px;
+            }
+
+            .dino-container {
+                margin: 20px 0;
+            }
+
+            .dino svg {
+                width: 150px;
+                height: 180px;
+            }
+
+            .message {
+                font-size: 18px;
+                margin-top: 20px;
+                padding: 0 10px;
+            }
+
+            .buttons {
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 30px;
+            }
+
+            button {
+                font-size: 22px;
+                padding: 18px 40px;
+                width: 100%;
+                max-width: 280px;
+            }
+
+            #yesBtn {
+                order: 1;
+            }
+
+            #noBtn {
+                order: 2;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .container {
+                padding: 25px 15px;
+                border-radius: 25px;
+            }
+
+            h1 {
+                font-size: 28px;
+                margin-bottom: 15px;
+            }
+
+            .dino svg {
+                width: 130px;
+                height: 156px;
+            }
+
+            .message {
+                font-size: 16px;
+                margin-top: 15px;
+            }
+
+            button {
+                font-size: 20px;
+                padding: 16px 35px;
+            }
+
+            .heart {
+                font-size: 16px;
+            }
+
+            .confetti {
+                width: 8px;
+                height: 8px;
+            }
+        }
+
+        @media screen and (max-width: 360px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .dino svg {
+                width: 110px;
+                height: 132px;
+            }
+
+            button {
+                font-size: 18px;
+                padding: 14px 30px;
+            }
+
+            .message {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-bg" id="heartBg"></div>
+    
+    <div class="container">
+        <h1>Bocil Sayang Abang Ga? 🦖💛</h1>
+        
+        <div class="dino-container">
+            <div class="dino" id="dino">
+                <svg width="200" height="240" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Shadow -->
+                    <ellipse cx="100" cy="225" rx="70" ry="10" fill="rgba(0,0,0,0.1)"/>
+                    
+                    <!-- Legs -->
+                    <ellipse class="nailong-body" cx="75" cy="200" rx="20" ry="28" fill="#F4D03F"/>
+                    <ellipse class="nailong-body" cx="125" cy="200" rx="20" ry="28" fill="#F4D03F"/>
+                    
+                    <!-- Feet -->
+                    <ellipse cx="75" cy="215" rx="22" ry="12" fill="#E8B84D"/>
+                    <ellipse cx="125" cy="215" rx="22" ry="12" fill="#E8B84D"/>
+                    <circle cx="67" cy="218" r="4" fill="#D4A23D"/>
+                    <circle cx="75" cy="220" r="4" fill="#D4A23D"/>
+                    <circle cx="83" cy="218" r="4" fill="#D4A23D"/>
+                    <circle cx="117" cy="218" r="4" fill="#D4A23D"/>
+                    <circle cx="125" cy="220" r="4" fill="#D4A23D"/>
+                    <circle cx="133" cy="218" r="4" fill="#D4A23D"/>
+                    
+                    <!-- Body -->
+                    <ellipse class="nailong-body" cx="100" cy="130" rx="70" ry="85" fill="#FFE66D"/>
+                    
+                    <!-- Belly -->
+                    <ellipse class="nailong-body" cx="100" cy="145" rx="50" ry="60" fill="#FFF9E6"/>
+                    
+                    <!-- Arms -->
+                    <ellipse class="nailong-arm-left" cx="45" cy="130" rx="18" ry="35" fill="#F4D03F"/>
+                    <ellipse class="nailong-arm-right" cx="155" cy="130" rx="18" ry="35" fill="#F4D03F"/>
+                    
+                    <!-- Head -->
+                    <circle class="nailong-body" cx="100" cy="70" r="55" fill="#FFE66D"/>
+                    
+                    <!-- Tail -->
+                    <ellipse cx="40" cy="160" rx="15" ry="25" fill="#F4D03F" transform="rotate(-20 40 160)"/>
+                    
+                    <!-- Eyes -->
+                    <g class="nailong-eye">
+                        <!-- Left eye -->
+                        <ellipse cx="82" cy="65" rx="14" ry="16" fill="white"/>
+                        <ellipse cx="84" cy="65" rx="10" ry="12" fill="#4ECDC4"/>
+                        <ellipse cx="84" cy="62" rx="6" ry="8" fill="#2C3E50"/>
+                        <ellipse cx="86" cy="60" rx="3" ry="4" fill="white"/>
+                    </g>
+                    
+                    <g class="nailong-eye">
+                        <!-- Right eye -->
+                        <ellipse cx="118" cy="65" rx="14" ry="16" fill="white"/>
+                        <ellipse cx="116" cy="65" rx="10" ry="12" fill="#4ECDC4"/>
+                        <ellipse cx="116" cy="62" rx="6" ry="8" fill="#2C3E50"/>
+                        <ellipse cx="114" cy="60" rx="3" ry="4" fill="white"/>
+                    </g>
+                    
+                    <!-- Blush -->
+                    <ellipse cx="60" cy="80" rx="12" ry="8" fill="#FFB6C1" opacity="0.6"/>
+                    <ellipse cx="140" cy="80" rx="12" ry="8" fill="#FFB6C1" opacity="0.6"/>
+                    
+                    <!-- Smile -->
+                    <path id="smile" d="M 80 88 Q 100 95 120 88" stroke="#E8B84D" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    
+                    <!-- Nose dots -->
+                    <circle cx="95" cy="78" r="2" fill="#E8B84D"/>
+                    <circle cx="105" cy="78" r="2" fill="#E8B84D"/>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="buttons">
+            <button id="yesBtn">Iyaa Sayang Bangett! 💕</button>
+            <button id="noBtn">Engga Deh 😔</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const dino = document.getElementById('dino');
+        const message = document.getElementById('message');
+        const heartBg = document.getElementById('heartBg');
+
+        let noClickCount = 0;
+        let yesFontSize = window.innerWidth <= 480 ? 20 : (window.innerWidth <= 768 ? 22 : 28);
+        let noFontSize = window.innerWidth <= 480 ? 20 : (window.innerWidth <= 768 ? 22 : 28);
+        const isMobile = window.innerWidth <= 768;
+        
+        const messages = [
+            "Yakin? Abang sedih nih 🥺",
+            "Masa iya ga sayang? 💔",
+            "Coba pikir lagi deh... 🥹",
+            "Nailong nangis nih huhuhu 😭",
+            "Jangan gitu dong bocil... 💔",
+            "Please sayang Abangg yaaa 🥺💛",
+            "Abang kecepian tanpa bocil... 😢"
+        ];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '💛';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            heartBg.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 500);
+
+        function createConfetti() {
+            const colors = ['#FF6B9D', '#FFD93D', '#6BCF7F', '#4ECDC4', '#FF9FF3'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.3 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        function createSparkles(x, y) {
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkles');
+                sparkle.innerHTML = '✨';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                
+                const angle = (Math.PI * 2 * i) / 8;
+                const distance = 50;
+                sparkle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                sparkle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                sparkle.style.animation = 'sparkle 0.8s ease-out';
+                
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 800);
+            }
+        }
+
+        yesBtn.addEventListener('click', function(e) {
+            dino.className = 'Abang happyy!!';
+            message.textContent = 'Yaaay! Abang seneng bangett! Sayang bocill jugaaa! 🦖💛💕';
+            createConfetti();
+            createSparkles(e.clientX, e.clientY);
+            
+            noBtn.style.display = 'none';
+            yesBtn.textContent = 'Sayang bocill jugaaa! 💕';
+            
+            // Happy eyes
+            document.querySelectorAll('.nailong-eye ellipse:nth-child(3)').forEach(eye => {
+                eye.style.transform = 'scaleY(0.3)';
+                eye.style.transformOrigin = 'center';
+            });
+        });
+
+        noBtn.addEventListener('click', function() {
+            noClickCount++;
+            dino.className = 'dino sad';
+            
+            // Add tears
+            addTears();
+            
+            // Responsive button sizing
+            const sizeMultiplier = isMobile ? 0.8 : 1;
+            yesFontSize += (8 * sizeMultiplier);
+            yesBtn.style.fontSize = yesFontSize + 'px';
+            
+            const basePaddingV = isMobile ? 16 : 20;
+            const basePaddingH = isMobile ? 35 : 50;
+            yesBtn.style.padding = (basePaddingV + noClickCount * 2 * sizeMultiplier) + 'px ' + (basePaddingH + noClickCount * 4 * sizeMultiplier) + 'px';
+            
+            noFontSize = Math.max(10, noFontSize - (3 * sizeMultiplier));
+            noBtn.style.fontSize = noFontSize + 'px';
+            noBtn.style.padding = Math.max(4, basePaddingV - noClickCount * 2 * sizeMultiplier) + 'px ' + Math.max(12, basePaddingH - noClickCount * 4 * sizeMultiplier) + 'px';
+            
+            message.textContent = messages[Math.min(noClickCount - 1, messages.length - 1)];
+            
+            // Reduced movement on mobile for better UX
+            const maxMove = isMobile ? 50 : 100;
+            const randomX = (Math.random() - 0.5) * maxMove;
+            const randomY = (Math.random() - 0.5) * (maxMove / 2);
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${Math.max(0.5, 1 - noClickCount * 0.1)})`;
+            
+            setTimeout(() => {
+                dino.className = 'dino';
+            }, 1800);
+            
+            if (noClickCount >= 5) {
+                setTimeout(() => {
+                    noBtn.style.opacity = '0';
+                    noBtn.style.pointerEvents = 'none';
+                    message.textContent = 'Ya udah deh, Dino tunggu jawaban "Iya" nya ya~ 🥺💛';
+                }, 500);
+            }
+        });
+
+        function addTears() {
+            const dinoContainer = document.querySelector('.dino-container');
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const tear = document.createElement('div');
+                    tear.innerHTML = '💧';
+                    tear.style.position = 'absolute';
+                    tear.style.left = (Math.random() * 60 + 70) + 'px';
+                    tear.style.top = '100px';
+                    tear.style.fontSize = '20px';
+                    tear.style.animation = 'tear-fall 1s ease-in forwards';
+                    dinoContainer.appendChild(tear);
+                    
+                    setTimeout(() => tear.remove(), 1000);
+                }, i * 200);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes tear-fall {
+                0% { transform: translateY(0) scale(0); opacity: 0; }
+                10% { opacity: 1; transform: scale(1); }
+                100% { transform: translateY(80px) scale(0.5); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        noBtn.addEventListener('mouseenter', function() {
+            if (noClickCount >= 3 && !isMobile) {
+                const randomX = (Math.random() - 0.5) * 200;
+                const randomY = (Math.random() - 0.5) * 200;
+                noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${Math.max(0.5, 1 - noClickCount * 0.1)})`;
+            }
+        });
+
+        // Touch support for mobile
+        noBtn.addEventListener('touchstart', function(e) {
+            if (noClickCount >= 3 && isMobile) {
+                e.preventDefault();
+                const randomX = (Math.random() - 0.5) * 120;
+                const randomY = (Math.random() - 0.5) * 120;
+                noBtn.style.transform = `translate(${randomX}px, ${randomY}px) scale(${Math.max(0.5, 1 - noClickCount * 0.1)})`;
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
